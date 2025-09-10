@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nombre de tu empresa — Plantilla (clon de formato)</title>
+  <meta name="description" content="Plantilla HTML que replica la estructura de una página corporativa: menú, hero, servicios, productos, socios y contacto. Cambia colores, logos y textos fácilmente." />
+
+  <!-- Google Font (opcional) -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      /* Cambia aquí la paleta de colores */
+      --bg: #ffffff;
+      --primary: #0b2b5a;   /* color principal (barra, textos destacados) */
+      --accent: #f2b600;    /* color acento (botones, iconos) */
+      --muted: #f5f7fb;
+      --text: #153047;
+      --radius: 10px;
+      --max-width: 1100px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial; color:var(--text); background:var(--bg);}
+    a{text-decoration:none;color:inherit}
+    img{max-width:100%;height:auto;display:block}
+
+    /* Layout */
+    .container{max-width:var(--max-width);margin:0 auto;padding:0 20px}
+
+    header{background:var(--bg);position:sticky;top:0;z-index:40;border-bottom:1px solid rgba(10,20,30,0.04)}
+    .topbar{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+    .brand{display:flex;align-items:center;gap:14px}
+    .brand img{height:44px}
+    nav{display:flex;gap:18px;align-items:center}
+    .nav-links{display:flex;gap:16px;align-items:center}
+    .cta{background:var(--accent);color:#081227;padding:10px 14px;border-radius:8px;font-weight:600}
+
+    /* mobile */
+    .mobile-toggle{display:none;border:0;background:none}
+    @media(max-width:900px){
+      .nav-links{display:none;position:absolute;left:0;right:0;top:72px;background:var(--bg);flex-direction:column;padding:20px;border-top:1px solid rgba(0,0,0,0.04)}
+      .nav-links.show{display:flex}
+      .mobile-toggle{display:block}
+    }
+
+    /* Hero */
+    .hero{padding:42px 0}
+    .hero-grid{display:grid;grid-template-columns:1fr 460px;gap:32px;align-items:center}
+    .eyebrow{display:inline-block;background:var(--muted);padding:6px 10px;border-radius:999px;font-size:13px;margin-bottom:14px}
+    h1{font-size:34px;line-height:1.06;margin:8px 0}
+    p.lead{color:rgba(21,48,71,0.8);margin-bottom:20px}
+    .hero-cta{display:flex;gap:12px}
+
+    .stats{display:flex;gap:18px;margin-top:22px}
+    .stat{background:linear-gradient(180deg,rgba(0,0,0,0.02),transparent);padding:12px;border-radius:10px;text-align:center;min-width:90px}
+    .stat strong{display:block;font-size:20px}
+
+    /* Services */
+    .section{padding:48px 0}
+    .section h2{margin-bottom:18px}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{background: #fff;border-radius:12px;padding:18px;box-shadow:0 6px 18px rgba(12,20,30,0.04);border:1px solid rgba(10,20,30,0.04)}
+    .card h3{margin-top:10px;margin-bottom:10px}
+    .card p{margin:0;color:rgba(21,48,71,0.75)}
+
+    @media(max-width:900px){
+      .hero-grid{grid-template-columns:1fr}
+      .cards{grid-template-columns:1fr}
+      .stats{flex-direction:column;gap:10px}
+    }
+
+    /* Partners */
+    .partners{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+    .partners img{height:40px;opacity:0.9}
+
+    /* Footer */
+    footer{padding:28px 0;border-top:1px solid rgba(0,0,0,0.04);margin-top:12px}
+    .footer-grid{display:grid;grid-template-columns:1fr 320px;gap:20px;align-items:start}
+    @media(max-width:900px){.footer-grid{grid-template-columns:1fr}}
+
+    /* Small helpers */
+    .muted{color:rgba(21,48,71,0.6);font-size:14px}
+    .btn-secondary{border:1px solid rgba(10,20,30,0.06);padding:10px 12px;border-radius:8px}
+
+    /* small visual tweaks for hero image box */
+    .hero-media{background:linear-gradient(180deg, rgba(242,182,0,0.08), rgba(11,43,90,0.02));padding:18px;border-radius:12px;text-align:center}
+
+    /* utility */
+    .mt-8{margin-top:8px}
+    .mb-8{margin-bottom:8px}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container topbar">
+      <div style="display:flex;align-items:center;gap:14px">
+        <button class="mobile-toggle" id="mobileBtn" aria-label="Abrir menú">☰</button>
+        <!-- Sustituye el src por tu logo -->
+        <div class="brand"><img src="https://via.placeholder.com/220x44?text=Tu+Logo" alt="Logo"></div>
+      </div>
+
+      <nav>
+        <div class="nav-links" id="navLinks">
+          <a href="#servicios">Servicios</a>
+          <a href="#productos">Productos</a>
+          <a href="#nosotros">Nosotros</a>
+          <a href="#contacto">Contacto</a>
+        </div>
+        <a class="cta" href="#contacto">Solicitar información</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Soluciones de calidad de potencia</span>
+          <h1>Desarrollamos soluciones eléctricas avanzadas para procesos industriales críticos</h1>
+          <p class="lead">Plantilla lista para reemplazar colores, logotipo y servicios. Mantiene la misma estructura: hero, servicios, productos, casos y contacto.</p>
+
+          <div class="hero-cta">
+            <a class="cta" href="#contacto">Contáctanos</a>
+            <a class="btn-secondary" href="#productos">Ver productos</a>
+          </div>
+
+          <div class="stats">
+            <div class="stat"><strong>30+</strong><span class="muted">Años</span></div>
+            <div class="stat"><strong>+600</strong><span class="muted">Proyectos</span></div>
+            <div class="stat"><strong>+200</strong><span class="muted">Planes</span></div>
+          </div>
+        </div>
+
+        <div class="hero-media">
+          <!-- Sustituye por una imagen o video representativo -->
+          <img src="https://via.placeholder.com/420x300?text=Imagen+Corporativa" alt="Instalaciones" />
+        </div>
+      </div>
+    </section>
+
+    <section id="servicios" class="section">
+      <div class="container">
+        <h2>Servicios especializados</h2>
+        <div class="cards">
+          <!-- Reemplaza los títulos y descripciones por tus servicios reales -->
+          <article class="card">
+            <img src="https://via.placeholder.com/80?text=Icono" alt="STATCOM">
+            <h3>STATCOM</h3>
+            <p>Soluciones de compensación estática para respuesta rápida en consumo de potencia reactiva.</p>
+            <p class="mt-8"><a href="#" class="muted">Ver más →</a></p>
+          </article>
+
+          <article class="card">
+            <img src="https://via.placeholder.com/80?text=Icono" alt="Codigo de Red">
+            <h3>Cumplimiento de Código de Red</h3>
+            <p>Análisis, mediciones y gestiones para asegurar el cumplimiento normativo en operación.</p>
+            <p class="mt-8"><a href="#" class="muted">Ver más →</a></p>
+          </article>
+
+          <article class="card">
+            <img src="https://via.placeholder.com/80?text=Icono" alt="Estudios">
+            <h3>Estudios eléctricos</h3>
+            <p>Simulación de flujos, corto circuito, armónicos y recomendaciones de diseño.</p>
+            <p class="mt-8"><a href="#" class="muted">Ver más →</a></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="productos" class="section" style="background:var(--muted)">
+      <div class="container">
+        <h2>Productos destacados</h2>
+        <div style="display:flex;gap:16px;overflow:auto;padding:6px 0">
+          <div style="min-width:220px" class="card">
+            <img src="https://via.placeholder.com/400x220?text=Producto+1" alt="Producto 1">
+            <h3>Filtros armónicos</h3>
+            <p class="muted">Diseño modular para baja y media tensión.</p>
+          </div>
+          <div style="min-width:220px" class="card">
+            <img src="https://via.placeholder.com/400x220?text=Producto+2" alt="Producto 2">
+            <h3>Compensadores VARs</h3>
+            <p class="muted">Soluciones contenedorizadas y de gabinete.</p>
+          </div>
+          <div style="min-width:220px" class="card">
+            <img src="https://via.placeholder.com/400x220?text=Producto+3" alt="Producto 3">
+            <h3>Monitoreo IoT</h3>
+            <p class="muted">Monitoreo remoto y cloud para cumplimiento continuo.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2>Casos y socios</h2>
+        <p class="muted">Algunos de nuestros clientes y partners</p>
+        <div class="partners mt-8">
+          <!-- Reemplaza estas imágenes por los logos de tus socios (formato png/svg). -->
+          <img src="https://via.placeholder.com/120x40?text=Logo+1" alt="Partner 1">
+          <img src="https://via.placeholder.com/120x40?text=Logo+2" alt="Partner 2">
+          <img src="https://via.placeholder.com/120x40?text=Logo+3" alt="Partner 3">
+          <img src="https://via.placeholder.com/120x40?text=Logo+4" alt="Partner 4">
+        </div>
+      </div>
+    </section>
+
+    <section id="contacto" class="section" style="background:linear-gradient(180deg, rgba(242,182,0,0.06), transparent)">
+      <div class="container">
+        <h2>Contáctanos</h2>
+        <div style="display:grid;grid-template-columns:1fr 360px;gap:20px;align-items:start">
+          <div>
+            <p class="muted">¿Interesado en una solución personalizada? Escríbenos y en menos de 48h te contactamos.</p>
+            <p><strong>Oficina México</strong><br>C. Libertad 325, San Pedro Garza García, N.L.<br>+52 81 8338 8668<br><a href="mailto:contacto@tudominio.com">contacto@tudominio.com</a></p>
+          </div>
+
+          <form id="contactForm" style="background:#fff;padding:16px;border-radius:12px;box-shadow:0 8px 20px rgba(10,20,30,0.06);">
+            <label class="muted">Nombre</label>
+            <input type="text" id="name" required style="width:100%;padding:10px;margin:6px 0;border-radius:8px;border:1px solid rgba(0,0,0,0.06)">
+            <label class="muted">Correo</label>
+            <input type="email" id="email" required style="width:100%;padding:10px;margin:6px 0;border-radius:8px;border:1px solid rgba(0,0,0,0.06)">
+            <label class="muted">Mensaje</label>
+            <textarea id="message" rows="4" style="width:100%;padding:10px;margin:6px 0;border-radius:8px;border:1px solid rgba(0,0,0,0.06)"></textarea>
+            <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:8px">
+              <button type="submit" class="cta">Enviar</button>
+            </div>
+            <p id="formResult" class="muted mt-8" style="display:none"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <img src="https://via.placeholder.com/160x44?text=Tu+Logo" alt="Logo" style="height:36px">
+        <p class="muted mt-8">Plantilla generada para replicar la estructura de una web corporativa. Personaliza colores, logos y contenidos en el archivo HTML.</p>
+      </div>
+      <div>
+        <p class="muted"><strong>Síguenos</strong></p>
+        <div style="display:flex;gap:10px;margin-top:8px">
+          <!-- SVG icons: reemplaza por enlaces reales a redes -->
+          <a aria-label="LinkedIn" href="#">🔗</a>
+          <a aria-label="YouTube" href="#">▶️</a>
+          <a aria-label="Instagram" href="#">📸</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="container" style="margin-top:18px;text-align:center;color:rgba(21,48,71,0.5);font-size:14px">© <span id="year"></span> Tu Empresa — Todos los derechos reservados</div>
+  </footer>
+
+  <script>
+    // Small script: mobile menu + simple form mock submit
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const mobileBtn = document.getElementById('mobileBtn');
+    const navLinks = document.getElementById('navLinks');
+    mobileBtn.addEventListener('click', ()=> navLinks.classList.toggle('show'));
+
+    // Form: mock submit (no backend) - replace with fetch to your API if you have one
+    const form = document.getElementById('contactForm');
+    const result = document.getElementById('formResult');
+    form.addEventListener('submit', e=>{
+      e.preventDefault();
+      result.style.display = 'block';
+      result.textContent = 'Gracias — su mensaje ha sido enviado (simulado).';
+      form.reset();
+    });
+  </script>
+</body>
+</html>
